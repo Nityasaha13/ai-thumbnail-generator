@@ -1,0 +1,262 @@
+/**
+ * AI Thumbnail Generator - Admin Styles
+ *
+ * @package AI_Thumbnail_Generator
+ */
+
+/* Meta Box Styles */
+.aitg-meta-box {
+    padding: 5px 0;
+}
+
+.aitg-meta-box .description {
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.aitg-generate-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: auto;
+    padding: 8px 12px;
+}
+
+.aitg-generate-btn .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Modal Styles */
+.aitg-modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.aitg-modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 90%;
+    max-width: 700px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.aitg-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.aitg-modal-header h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.aitg-close {
+    color: #666;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.aitg-close:hover,
+.aitg-close:focus {
+    color: #000;
+}
+
+.aitg-modal-body {
+    padding: 24px;
+    min-height: 200px;
+}
+
+/* Prompt Section */
+.aitg-prompt-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.aitg-prompt-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+.aitg-prompt-input:focus {
+    outline: none;
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.aitg-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Loading Section */
+.aitg-loading {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.aitg-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #2271b1;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.aitg-loading p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Preview Section */
+.aitg-preview-section {
+    animation: fadeIn 0.3s;
+}
+
+.aitg-image-preview {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.aitg-image-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: block;
+    margin: 0 auto;
+}
+
+.aitg-preview-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.aitg-preview-actions .button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* Error Section */
+.aitg-error-section {
+    animation: fadeIn 0.3s;
+}
+
+.aitg-error-section .notice {
+    margin: 0 0 20px 0;
+}
+
+.aitg-error-section .button {
+    display: inline-block;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 782px) {
+    .aitg-modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    
+    .aitg-modal-header {
+        padding: 16px;
+    }
+    
+    .aitg-modal-body {
+        padding: 16px;
+    }
+    
+    .aitg-preview-actions {
+        flex-direction: column;
+    }
+    
+    .aitg-preview-actions .button {
+        width: 100%;
+    }
+}
+
+/* Button States */
+.aitg-generate-btn:hover,
+.aitg-generate-btn:focus {
+    background-color: #f0f0f0;
+    border-color: #999;
+}
+
+.button.disabled,
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Accessibility */
+.aitg-modal:focus {
+    outline: none;
+}
+
+.aitg-close:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
